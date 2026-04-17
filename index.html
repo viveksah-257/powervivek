@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>PowerTrack AI Energy Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+
+<!-- SPLASH SCREEN -->
+
+<div id="splash">
+
+<img src="images/vivek.jpg" class="profile">
+
+<h1>PowerTrack AI</h1>
+
+<p>Smart Electricity Monitoring System</p>
+
+<p>Created by Vivek Sah</p>
+
+</div>
+
+
+
+<!-- LOGIN -->
+
+<div id="login">
+
+<h2>Login Dashboard</h2>
+
+<input type="text" id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p id="loginMessage"></p>
+
+</div>
+
+
+
+<!-- MAIN DASHBOARD -->
+
+<div id="main">
+
+<div class="sidebar">
+
+<h2>⚡ PowerTrack</h2>
+
+<ul>
+
+<li onclick="showSection('dashboard')">Dashboard</li>
+
+<li onclick="showSection('analytics')">Analytics</li>
+
+<li onclick="showSection('prediction')">AI Prediction</li>
+
+<li onclick="showSection('billing')">Billing</li>
+
+<li onclick="showSection('payment')">Payment</li>
+
+<li onclick="showSection('tips')">Energy Tips</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="content">
+
+
+
+<!-- DASHBOARD -->
+
+<div id="dashboard" class="section">
+
+<h1>Electricity Overview</h1>
+
+<div class="stats">
+
+<div class="card">
+<h3>Total Units</h3>
+<p id="unitsStat">245</p>
+</div>
+
+<div class="card">
+<h3>Total Bill</h3>
+<p id="billStat">₹1850</p>
+</div>
+
+<div class="card">
+<h3>Energy Saved</h3>
+<p>14%</p>
+</div>
+
+<div class="card">
+<h3>Efficiency</h3>
+<p>89%</p>
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- ANALYTICS -->
+
+<div id="analytics" class="section">
+
+<h2>Energy Analytics</h2>
+
+<canvas id="usageChart"></canvas>
+
+<canvas id="billChart"></canvas>
+
+</div>
+
+
+
+<!-- FUTURE PREDICTION -->
+
+<div id="prediction" class="section">
+
+<h2>Future Usage Prediction</h2>
+
+<p>AI estimates next month electricity usage.</p>
+
+<button onclick="predictUsage()">Predict</button>
+
+<p id="predictionResult"></p>
+
+<canvas id="predictionChart"></canvas>
+
+</div>
+
+
+
+<!-- BILLING -->
+
+<div id="billing" class="section">
+
+<h2>Electricity Bill Calculator</h2>
+
+<input type="number" id="units" placeholder="Enter Units">
+
+<button onclick="calculateBill()">Calculate Bill</button>
+
+<p id="result"></p>
+
+<h3>Bill History</h3>
+
+<table id="history">
+
+<tr>
+
+<th>Units</th>
+
+<th>Bill</th>
+
+</tr>
+
+</table>
+
+</div>
+
+
+
+<!-- PAYMENT -->
+
+<div id="payment" class="section">
+
+<h2>Electricity Payment</h2>
+
+<input type="text" placeholder="Card Number">
+
+<input type="text" placeholder="Name on Card">
+
+<input type="text" placeholder="Expiry Date">
+
+<button onclick="payBill()">Pay Now</button>
+
+<p id="paymentMsg"></p>
+
+</div>
+
+
+
+<!-- ENERGY TIPS -->
+
+<div id="tips" class="section">
+
+<h2>Energy Saving Tips</h2>
+
+<ul>
+
+<li>Turn off lights when not needed</li>
+
+<li>Use LED bulbs</li>
+
+<li>Use inverter AC</li>
+
+<li>Unplug devices when not in use</li>
+
+<li>Use solar energy</li>
+
+</ul>
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
